@@ -1,5 +1,20 @@
 [
   {
+    "slug": "linkedin-i-m-using-aws-ai-dlc-so-i-spent-some-time-explorin",
+    "title": "I’m Using AWS AI-DLC—So I Spent Some Time Exploring GitHub’s Spec Kit. Here’s What I Found.",
+    "description": "I’m Using AWS AI-DLC—So I Spent Some Time Exploring GitHub’s Spec Kit. Here’s What I Found.",
+    "date": "2026-12-22T01:37:36.000Z",
+    "category": "LinkedIn Article",
+    "tags": [
+      "LinkedIn",
+      "Thought Leadership"
+    ],
+    "readingTime": "5 min read",
+    "featured": true,
+    "externalUrl": "https://www.linkedin.com/pulse/im-using-aws-ai-dlcso-i-spent-some-time-exploring-githubs-deepak-t-8ppac/",
+    "source": "linkedin"
+  },
+  {
     "slug": "linkedin-porting-an-ai-dlc-1-x-project-to-2-x",
     "title": "Porting an AI-DLC 1.x project to 2.x",
     "description": "Porting an AI-DLC 1.x project to 2.x",
@@ -25,7 +40,7 @@
       "Thought Leadership"
     ],
     "readingTime": "5 min read",
-    "featured": true,
+    "featured": false,
     "externalUrl": "https://www.linkedin.com/pulse/end-vibe-coding-why-aws-labs-just-rewrote-rules-ai-engineering-t-kmvuc/",
     "source": "linkedin"
   },
