@@ -44,7 +44,7 @@ export function ThoughtLeadership({ posts }: { posts: PostMeta[] }) {
           className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
         >
           {posts.map((post) => {
-            const isExternal = Boolean(post.externalUrl);
+            const isExternal = Boolean(post.externalUrl) && !post.visual;
             const CardWrapper = isExternal ? "a" : Link;
             const linkProps = isExternal
               ? {

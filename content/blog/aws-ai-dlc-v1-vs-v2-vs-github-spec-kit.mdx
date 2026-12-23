@@ -1,0 +1,701 @@
+---
+title: "Beyond Vibe Coding: AWS AI-DLC v1 vs. v2 vs. GitHub Spec Kit"
+description: "Deep architectural breakdown of AWS AI-DLC v1, AWS AI-DLC v2, and GitHub Spec Kit (v1.5.1) — comparing deterministic state machines, composable overlays, capability scorecards, and enterprise adoption strategies."
+date: "2026-12-23"
+category: "AI-DLC"
+tags: ["AI-DLC", "AWS", "GitHub Spec Kit", "Agentic AI", "Software Architecture", "Platform Engineering", "Visual"]
+featured: true
+visual: true
+externalUrl: "https://www.linkedin.com/pulse/beyond-vibe-coding-aws-ai-dlc-v1-vs-v2-github-spec-kit-deepak-t-7rljc/"
+---
+
+<div class="bg-slate-950 text-slate-100 font-sans antialiased">
+  <main class="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 lg:px-8">
+    <section id="overview" class="space-y-6 pt-4 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+        <span>Enterprise AI Architecture &amp; SDLC Leadership</span>
+      </div>
+      <h1 class="mx-auto max-w-5xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Beyond Vibe Coding: <span class="bg-gradient-to-r from-amber-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">AWS AI-DLC v1 vs. v2 vs. GitHub Spec Kit</span>
+      </h1>
+      <p class="mx-auto max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        Ad-hoc prompting (&ldquo;vibe coding&rdquo;) works brilliantly for prototypes, then breaks down fast at enterprise scale—agents lose context, skip edge cases, forget approval gates, and bypass governance. Here is a deep architectural breakdown of how deterministic state machines and composable governance toolkits solve it from opposite directions.
+      </p>
+      <div class="grid grid-cols-2 gap-4 pt-6 text-left md:grid-cols-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg transition-colors hover:border-amber-500/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">AI-DLC v2 Engine</div>
+          <div class="mt-2 text-2xl font-extrabold text-amber-400 sm:text-3xl">5 Phases</div>
+          <div class="mt-1 text-xs text-slate-400">32–33 stages · 14 agents</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg transition-colors hover:border-orange-500/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">AI-DLC v2 Profiles</div>
+          <div class="mt-2 text-2xl font-extrabold text-orange-400 sm:text-3xl">9–11</div>
+          <div class="mt-1 text-xs text-slate-400">7-stage Bug Fix to 32-stage Feature</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg transition-colors hover:border-cyan-500/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">GitHub Spec Kit</div>
+          <div class="mt-2 text-2xl font-extrabold text-cyan-400 sm:text-3xl">v1.5.1</div>
+          <div class="mt-1 text-xs text-slate-400">MIT license · 156k+ GitHub stars</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg transition-colors hover:border-blue-500/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Spec Kit Entries</div>
+          <div class="mt-2 text-2xl font-extrabold text-blue-400 sm:text-3xl">3 Flows</div>
+          <div class="mt-1 text-xs text-slate-400">SDD (6) · Bug (3) · Assess (5)</div>
+        </div>
+      </div>
+      <div class="mx-auto max-w-4xl rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 text-left text-sm leading-relaxed text-cyan-100">
+        <strong class="text-cyan-300">Executive Thesis:</strong> While <strong class="text-white">AWS AI-DLC v1</strong> pioneered AI-native rituals via prompt rules, <strong class="text-white">AWS AI-DLC v2</strong> re-architected the methodology around a <strong class="text-amber-300">deterministic state-machine orchestrator</strong>, and <strong class="text-white">GitHub Spec Kit (v1.5.1)</strong> approached the same problem from the opposite direction—shipping a <strong class="text-cyan-300">composable, harness-agnostic toolkit</strong> for building and governing your own engineering workflows.
+      </div>
+    </section>
+
+    <section id="evolution" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-cyan-400">Timeline · 2025 – Late 2026</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">1. The Evolution at a Glance</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">In just 18 months, structured AI engineering evolved from markdown prompt checklists into compiled orchestration engines and enterprise governance layers.</p>
+      </header>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="relative space-y-4 rounded-xl border border-slate-800 border-t-4 border-t-slate-400 bg-slate-950 p-6">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-slate-300">2025 – Mid 2026</span>
+            <span class="text-xs font-mono text-slate-500">Era 01</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">AWS AI-DLC v1</h3>
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Rules-driven methodology</p>
+          <ul class="space-y-2.5 border-t border-slate-800 pt-4 text-sm leading-relaxed text-slate-300">
+            <li>Prompt-driven rules files for <strong class="text-white">Amazon Q Developer</strong> and <strong class="text-white">Kiro</strong>.</li>
+            <li>A single LLM handled <em>both</em> workflow routing and task execution.</li>
+            <li>Three core phases: <span class="text-slate-200">Inception → Construction → Operations</span>.</li>
+          </ul>
+        </article>
+        <article class="relative space-y-4 rounded-xl border border-amber-500/30 border-t-4 border-t-amber-500 bg-slate-950 p-6 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full border border-amber-500/40 bg-amber-950/60 px-3 py-1 text-xs font-semibold text-amber-300">July 2026</span>
+            <span class="text-xs font-mono text-amber-400">Era 02</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">AWS AI-DLC v2</h3>
+          <p class="text-xs font-medium uppercase tracking-wider text-amber-400">v2.0 – v2.11+ · Compiled Engine</p>
+          <ul class="space-y-2.5 border-t border-slate-800 pt-4 text-sm leading-relaxed text-slate-300">
+            <li>Deterministic orchestrator splits workflow routing from probabilistic LLM work.</li>
+            <li>Adds <strong class="text-white">Phase 0 (Initialization)</strong> and <strong class="text-white">Phase 1 (Ideation)</strong>.</li>
+            <li><strong class="text-amber-300">5 phases, 32–33 stages, 14 agents</strong>, Sensors, and a built-in Learning Loop.</li>
+          </ul>
+        </article>
+        <article class="relative space-y-4 rounded-xl border border-cyan-500/30 border-t-4 border-t-cyan-400 bg-slate-950 p-6 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full border border-cyan-500/40 bg-cyan-950/60 px-3 py-1 text-xs font-semibold text-cyan-300">Late 2026</span>
+            <span class="text-xs font-mono text-cyan-400">Era 03</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">GitHub Spec Kit v1.5.1</h3>
+          <p class="text-xs font-medium uppercase tracking-wider text-cyan-400">Composable Toolkit · 156k+ Stars</p>
+          <ul class="space-y-2.5 border-t border-slate-800 pt-4 text-sm leading-relaxed text-slate-300">
+            <li>MIT-licensed, harness-agnostic governance and workflow layer.</li>
+            <li><strong class="text-white">3 independent entry points</strong>: SDD, Bug Fix, and Idea Assessment.</li>
+            <li><strong class="text-cyan-300">Presets, Overlays, Bundles</strong>, and private/air-gapped catalogs.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-amber-400">Core Architectural Shift</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">2. Control Plane vs. Data Plane</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">If you take one insight away from this comparison, make it this: <strong class="text-white">AWS AI-DLC v1 → v2 is a generational leap in reliability because it separates the control plane from the data plane.</strong></p>
+      </header>
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="flex flex-col rounded-xl border border-slate-800 bg-slate-950 p-5">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-rose-400">Probabilistic Routing</div>
+              <h3 class="mt-0.5 text-lg font-bold text-white">AWS AI-DLC v1</h3>
+            </div>
+            <span class="rounded-full bg-rose-500/15 px-2.5 py-1 text-xs font-semibold text-rose-300">Legacy</span>
+          </div>
+          <div class="flex flex-1 flex-col items-center justify-center gap-2 text-center text-xs">
+            <div class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 font-semibold text-slate-200">Human Developer</div>
+            <span class="text-slate-500" aria-hidden="true">↓</span>
+            <div class="w-full rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-3">
+              <div class="font-bold text-rose-200">Single LLM</div>
+              <div class="mt-1 text-slate-400">Decides Next Step + Executes Work</div>
+            </div>
+            <span class="text-slate-500" aria-hidden="true">↓</span>
+            <div class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 font-medium text-slate-300">Markdown Artifacts</div>
+            <div class="mt-1 text-[11px] italic text-rose-300/90">↻ Feedback relies on manual prompt loops</div>
+          </div>
+          <p class="mt-4 border-t border-slate-800 pt-3 text-xs leading-relaxed text-slate-400">Risk of skipped steps, hallucinated transitions, and dropped approval gates mid-run.</p>
+        </article>
+
+        <article class="flex flex-col rounded-xl border border-amber-500/40 bg-slate-950 p-5 shadow-lg">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Deterministic Engine</div>
+              <h3 class="mt-0.5 text-lg font-bold text-white">AWS AI-DLC v2</h3>
+            </div>
+            <span class="rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-300">Split Plane</span>
+          </div>
+          <div class="flex flex-1 flex-col items-center gap-2 text-center text-xs">
+            <div class="w-full rounded-lg border border-amber-500/30 bg-slate-900 px-3 py-2">
+              <div class="font-mono font-semibold text-amber-200">aidlc-state.md + Stage Graph</div>
+              <div class="text-[11px] text-slate-400">Compiled workflow definition</div>
+            </div>
+            <span class="text-amber-400" aria-hidden="true">↓</span>
+            <div class="w-full rounded-lg border border-amber-500/60 bg-amber-950/50 px-3 py-2.5">
+              <div class="font-bold text-amber-200">Deterministic Orchestrator</div>
+              <div class="mt-0.5 text-[11px] text-amber-100/80">Code decides next stage (<code class="font-mono text-amber-300">next</code> / <code class="font-mono text-amber-300">report</code>)</div>
+            </div>
+            <div class="rounded bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">run-stage · present-gate · invoke-swarm ↓</div>
+            <div class="w-full rounded-lg border border-purple-500/40 bg-purple-950/30 px-3 py-2.5">
+              <div class="font-bold text-purple-200">14 Specialized Agents</div>
+              <div class="mt-0.5 text-[11px] text-slate-300">11 domain experts · 2 reviewers · 1 composer</div>
+            </div>
+            <span class="text-slate-400" aria-hidden="true">↓</span>
+            <div class="grid w-full grid-cols-2 gap-2">
+              <div class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-2">
+                <div class="font-semibold text-teal-300">Sensors &amp; Hooks</div>
+                <div class="text-[10px] text-slate-400">Advisory + Stop Gate</div>
+              </div>
+              <div class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-2">
+                <div class="font-semibold text-cyan-300">Learning Loop</div>
+                <div class="text-[10px] text-slate-400">project.md → team</div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 border-t border-slate-800 pt-3 text-xs leading-relaxed text-slate-400">LLM executes inside bounded stages while code guarantees ordering, gates, and state transitions.</p>
+        </article>
+
+        <article class="flex flex-col rounded-xl border border-cyan-500/40 bg-slate-950 p-5 shadow-lg">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Composable Toolkit</div>
+              <h3 class="mt-0.5 text-lg font-bold text-white">GitHub Spec Kit v1.5.1</h3>
+            </div>
+            <span class="rounded-full bg-cyan-500/20 px-2.5 py-1 text-xs font-semibold text-cyan-300">Modular</span>
+          </div>
+          <div class="flex flex-1 flex-col items-center justify-center gap-2 text-center text-xs">
+            <div class="w-full rounded-lg border border-cyan-500/40 bg-cyan-950/30 px-3 py-2.5">
+              <div class="font-bold text-cyan-200">Independent Entry Points</div>
+              <div class="mt-0.5 text-[11px] text-slate-300">SDD · Bug Fix · Idea Assessment</div>
+            </div>
+            <span class="text-cyan-400" aria-hidden="true">↓</span>
+            <div class="w-full rounded-lg border border-blue-500/40 bg-blue-950/30 px-3 py-2.5">
+              <div class="font-bold text-blue-200">Presets &amp; Overlays</div>
+              <div class="mt-0.5 text-[11px] text-slate-300">Org standards applied with zero forking</div>
+            </div>
+            <span class="text-blue-400" aria-hidden="true">↓</span>
+            <div class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5">
+              <div class="font-semibold text-white">Agent Integration</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">GitHub Copilot · Claude Code · etc.</div>
+            </div>
+            <span class="text-teal-400" aria-hidden="true">↓</span>
+            <div class="w-full rounded-lg border border-teal-500/40 bg-teal-950/30 px-3 py-2.5">
+              <div class="font-bold text-teal-200">Converge / Verify Gate</div>
+              <div class="mt-0.5 text-[11px] font-mono text-teal-300/90">.specify/ versioned artifacts</div>
+            </div>
+          </div>
+          <p class="mt-4 border-t border-slate-800 pt-3 text-xs leading-relaxed text-slate-400">Control stays human- or workflow-driven, making incremental rollout across diverse repos effortless.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lifecycle" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-purple-400">Workflow Topology</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">3. Lifecycle Scope &amp; Entry Points</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">How each framework structures work reveals who it was built for: one replaces the full Idea-to-Ops engine, while the other gives you composable building blocks you can adopt one workflow at a time.</p>
+      </header>
+
+      <div class="space-y-4 rounded-xl border border-amber-500/30 bg-slate-950 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-amber-300 sm:text-lg">AWS AI-DLC v2 — Full Idea-to-Ops Engine (5 Phases · 32–33 Stages)</h3>
+          <span class="rounded-full border border-amber-500/30 bg-amber-950/50 px-3 py-1 text-xs font-medium text-amber-200">9–11 predefined profiles (incl. Classic v1)</span>
+        </div>
+        <div class="grid gap-3 md:grid-cols-5">
+          <div class="rounded-lg border border-slate-800 bg-slate-900 p-3.5 text-center">
+            <div class="font-mono text-[11px] font-bold uppercase text-amber-400">Phase 0</div>
+            <div class="mt-1 text-sm font-bold text-white">Initialization</div>
+            <div class="mt-1 text-xs text-slate-400">Workspace, rules &amp; profile setup</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-slate-900 p-3.5 text-center">
+            <div class="font-mono text-[11px] font-bold uppercase text-amber-400">Phase 1</div>
+            <div class="mt-1 text-sm font-bold text-white">Ideation</div>
+            <div class="mt-1 text-xs text-slate-400">New in v2 · Intent shaping</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-slate-900 p-3.5 text-center">
+            <div class="font-mono text-[11px] font-bold uppercase text-amber-400">Phase 2</div>
+            <div class="mt-1 text-sm font-bold text-white">Inception</div>
+            <div class="mt-1 text-xs text-slate-400">Architecture, design &amp; work units</div>
+          </div>
+          <div class="rounded-lg border border-amber-500/50 bg-amber-950/30 p-3.5 text-center">
+            <div class="font-mono text-[11px] font-bold uppercase text-amber-300">Phase 3</div>
+            <div class="mt-1 text-sm font-bold text-white">Construction</div>
+            <div class="mt-1 text-xs text-amber-100/80">Units / Bolts · Sensors &amp; Swarm</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-slate-900 p-3.5 text-center">
+            <div class="font-mono text-[11px] font-bold uppercase text-teal-400">Phase 4</div>
+            <div class="mt-1 text-sm font-bold text-white">Operation</div>
+            <div class="mt-1 text-xs text-slate-400">Release, run &amp; observe</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-amber-500/30 bg-slate-900/60 px-4 py-2 text-xs text-slate-300">
+          <span><strong class="text-amber-300">Continuous Telemetry Loop:</strong> Phase 4 Operation feeds signals directly back into Phase 1 Ideation for the next cycle.</span>
+          <span class="font-mono text-slate-400">7-stage Bug Fix → 32-stage Feature</span>
+        </div>
+      </div>
+
+      <div class="space-y-4 rounded-xl border border-cyan-500/30 bg-slate-950 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-cyan-300 sm:text-lg">GitHub Spec Kit v1.5.1 — 3 Independent Entry Points</h3>
+          <span class="rounded-full border border-cyan-500/30 bg-cyan-950/50 px-3 py-1 text-xs font-medium text-cyan-200">Pick only what you need</span>
+        </div>
+        <div class="space-y-3">
+          <div class="flex flex-col gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4 md:flex-row md:items-center">
+            <div class="w-44 shrink-0">
+              <div class="text-sm font-bold text-cyan-300">SDD Core</div>
+              <div class="text-xs text-slate-400">6 steps · <code class="font-mono text-slate-300">init</code></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">constitution</span>
+              <span class="text-cyan-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">specify</span>
+              <span class="text-cyan-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">plan</span>
+              <span class="text-cyan-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">tasks</span>
+              <span class="text-cyan-400">→</span>
+              <span class="rounded border border-cyan-500/50 bg-cyan-950/40 px-2.5 py-1 font-semibold text-cyan-200">implement ⇄ converge</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4 md:flex-row md:items-center">
+            <div class="w-44 shrink-0">
+              <div class="text-sm font-bold text-blue-300">Bug Extension</div>
+              <div class="text-xs text-slate-400">3 steps · <code class="font-mono text-slate-300">extension add bug</code></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">bug-assess</span>
+              <span class="text-blue-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">bug-fix</span>
+              <span class="text-blue-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">bug-test</span>
+              <span class="text-slate-500">→</span>
+              <span class="rounded border border-teal-500/40 bg-teal-950/40 px-2.5 py-1 text-teal-200">verified | partial | failed</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4 md:flex-row md:items-center">
+            <div class="w-44 shrink-0">
+              <div class="text-sm font-bold text-purple-300">Assess Extension</div>
+              <div class="text-xs text-slate-400">5 steps · <code class="font-mono text-slate-300">extension add assess</code></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">intake</span>
+              <span class="text-purple-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">research</span>
+              <span class="text-purple-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">define</span>
+              <span class="text-purple-400">→</span>
+              <span class="rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-200">shape</span>
+              <span class="text-purple-400">→</span>
+              <span class="rounded border border-purple-500/40 bg-purple-950/40 px-2.5 py-1 text-purple-200">decide (go | clarify | kill)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-blue-400">Complete Feature Audit</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">4. Head-to-Head Comparison Matrix</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">Side-by-side breakdown across 11 architectural, operational, and governance dimensions.</p>
+      </header>
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full min-w-[780px] border-collapse text-left text-sm text-slate-300">
+          <thead class="bg-slate-950 text-xs uppercase tracking-wider">
+            <tr>
+              <th scope="col" class="p-4 text-slate-400">Dimension</th>
+              <th scope="col" class="border-l border-slate-800 p-4 text-slate-300">AWS AI-DLC v1 (2025–Mid 2026)</th>
+              <th scope="col" class="border-l border-slate-800 p-4 text-amber-400">AWS AI-DLC v2 (v2.11+)</th>
+              <th scope="col" class="border-l border-slate-800 p-4 text-cyan-400">GitHub Spec Kit (v1.5.1)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Core Philosophy</th>
+              <td class="border-l border-slate-800 p-4">Opinionated AI-native methodology (rules-driven)</td>
+              <td class="border-l border-slate-800 p-4">Deterministic, compiled SDLC engine</td>
+              <td class="border-l border-slate-800 p-4">Composable <strong class="text-white">toolkit &amp; governance layer</strong></td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Who Decides Next Step?</th>
+              <td class="border-l border-slate-800 p-4"><strong class="text-rose-300">LLM</strong> (decides both routing &amp; execution)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-amber-300">Code Engine</strong> (<code class="font-mono text-xs">next</code> / <code class="font-mono text-xs">report</code> directives on compiled graph)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-cyan-300">Human / Slash Command</strong> (or automated Workflow/Overlay)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Phases &amp; Stages</th>
+              <td class="border-l border-slate-800 p-4">3 core phases (Inception, Construction, Ops)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">5 phases, 32–33 stages</strong> (adds Init &amp; Ideation)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">Modular entry points:</strong> SDD (6), Bug (3), Assess (5)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Profiles / Scopes</th>
+              <td class="border-l border-slate-800 p-4">Manual rule pruning</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">9–11 predefined profiles</strong> (7-stage Bug Fix to 32-stage Feature + Classic v1)</td>
+              <td class="border-l border-slate-800 p-4">Pick only what you need (<code class="font-mono text-xs">init</code>, <code class="font-mono text-xs">extension add bug</code>, <code class="font-mono text-xs">extension add assess</code>)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Agent Topology</th>
+              <td class="border-l border-slate-800 p-4">Single-agent / generalist prompts</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">14 agents</strong> (11 domain experts, 2 reviewers, 1 adaptive composer)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">Single-agent skill orchestration</strong> per process step</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Quality Feedback</th>
+              <td class="border-l border-slate-800 p-4">Human review + ad-hoc tests</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">Feedforward + Feedback:</strong> Stage Steps, <strong class="text-teal-300">Sensors</strong> (linters/type-checkers), <strong class="text-cyan-300">Learning Loop</strong> (<code class="font-mono text-xs">project.md</code>)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">Converge Loop</strong> (<code class="font-mono text-xs">implement ⇄ converge</code>) &amp; Bug Verdict (<code class="font-mono text-xs">verified/partial/failed</code>)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Parallelism</th>
+              <td class="border-l border-slate-800 p-4">Human-coordinated Bolts</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-amber-300">Deterministic Arbiter</strong> (<code class="font-mono text-xs">aidlc-swarm</code>) re-verifies &amp; merges parallel Units</td>
+              <td class="border-l border-slate-800 p-4">Repo/branch-level parallelism</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Runtime &amp; Install</th>
+              <td class="border-l border-slate-800 p-4">Markdown rules files (Amazon Q, Kiro)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">Native <code class="font-mono text-xs">aidlc</code> CLI</strong> (no Node/Bun needed) or copy-runtime (Bun)</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-white">Python 3.11+</strong> via <code class="font-mono text-xs">uv tool install specify-cli</code></td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Harness Support</th>
+              <td class="border-l border-slate-800 p-4">Amazon Q Developer, Kiro</td>
+              <td class="border-l border-slate-800 p-4">Claude Code, Kiro CLI/IDE, Codex CLI, Cursor, opencode, GitHub Copilot</td>
+              <td class="border-l border-slate-800 p-4">Agent abstraction via <strong class="text-white">Integrations</strong> (GitHub Copilot, Claude Code, etc.)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Customization &amp; Governance</th>
+              <td class="border-l border-slate-800 p-4">Fork &amp; edit rules files</td>
+              <td class="border-l border-slate-800 p-4">Drop-in Markdown stages + <code class="font-mono text-xs">compile</code> + Plugins + Layered Memory</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-cyan-300">Extensions, Hooks, Presets, Overlays (no-fork), Bundles, Private Catalogs</strong></td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Air-Gapped / Enterprise Dist.</th>
+              <td class="border-l border-slate-800 p-4">Copy files into repo</td>
+              <td class="border-l border-slate-800 p-4">Native binary / copy-runtime / mirrors</td>
+              <td class="border-l border-slate-800 p-4"><strong class="text-teal-300">Private authenticated catalogs</strong> &amp; offline self-hosted catalogs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="positioning" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-teal-400">Strategic Positioning</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">5. Lifecycle Completeness vs. Composability</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">Plotting each approach by <strong class="text-white">Lifecycle Completeness (vertical)</strong> against <strong class="text-white">Composability (horizontal)</strong> highlights the core architectural trade-off.</p>
+      </header>
+
+      <div class="space-y-3 rounded-xl border border-slate-800 bg-slate-950 p-4 sm:p-6">
+        <div class="text-center text-xs font-semibold uppercase tracking-wider text-teal-400">↑ Full SDLC (Intent to Ops)</div>
+        <div class="relative mx-auto aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-xl border border-slate-700 bg-slate-900/70">
+          <div class="grid h-full w-full grid-cols-2 grid-rows-2">
+            <div class="border-b border-r border-slate-700/80 p-3 sm:p-4">
+              <span class="rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300 sm:text-xs">Opinionated Full-Lifecycle</span>
+            </div>
+            <div class="border-b border-slate-700/80 bg-teal-950/20 p-3 text-right sm:p-4">
+              <span class="rounded bg-teal-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-300 sm:text-xs">Ideal Enterprise Platform</span>
+            </div>
+            <div class="flex items-end border-r border-slate-700/80 p-3 sm:p-4">
+              <span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 sm:text-xs">Lightweight / Ad-Hoc</span>
+            </div>
+            <div class="flex items-end justify-end p-3 text-right sm:p-4">
+              <span class="rounded bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300 sm:text-xs">Composable Toolkit</span>
+            </div>
+          </div>
+
+          <div class="absolute -translate-x-1/2 -translate-y-1/2" style="left: 18%; top: 85%;">
+            <div class="flex flex-col items-center gap-1">
+              <span class="h-3.5 w-3.5 rounded-full border-2 border-slate-950 bg-rose-400 shadow"></span>
+              <span class="whitespace-nowrap rounded bg-slate-950/90 px-2 py-0.5 text-[10px] font-semibold text-rose-200 ring-1 ring-rose-500/30 sm:text-xs">Ad-Hoc Prompting</span>
+            </div>
+          </div>
+          <div class="absolute -translate-x-1/2 -translate-y-1/2" style="left: 25%; top: 35%;">
+            <div class="flex flex-col items-center gap-1">
+              <span class="h-3.5 w-3.5 rounded-full border-2 border-slate-950 bg-slate-300 shadow"></span>
+              <span class="whitespace-nowrap rounded bg-slate-950/90 px-2 py-0.5 text-[10px] font-semibold text-slate-200 ring-1 ring-slate-600/60 sm:text-xs">AWS AI-DLC v1</span>
+            </div>
+          </div>
+          <div class="absolute -translate-x-1/2 -translate-y-1/2" style="left: 58%; top: 18%;">
+            <div class="flex flex-col items-center gap-1">
+              <span class="h-4 w-4 rounded-full border-2 border-slate-950 bg-amber-400 shadow-lg ring-4 ring-amber-400/20"></span>
+              <span class="whitespace-nowrap rounded bg-amber-950/90 px-2 py-0.5 text-[10px] font-bold text-amber-200 ring-1 ring-amber-500/50 sm:text-xs">AWS AI-DLC v2</span>
+            </div>
+          </div>
+          <div class="absolute -translate-x-1/2 -translate-y-1/2" style="left: 84%; top: 52%;">
+            <div class="flex flex-col items-center gap-1">
+              <span class="h-4 w-4 rounded-full border-2 border-slate-950 bg-cyan-400 shadow-lg ring-4 ring-cyan-400/20"></span>
+              <span class="whitespace-nowrap rounded bg-cyan-950/90 px-2 py-0.5 text-[10px] font-bold text-cyan-200 ring-1 ring-cyan-500/50 sm:text-xs">Spec Kit v1.5.1</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 sm:text-xs">
+          <span>← Low Composability (Fork to Edit)</span>
+          <span>↓ Narrow Scope (Task / Feature)</span>
+          <span class="text-cyan-400">High Composability (No-Fork Overlays) →</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="scorecard" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-cyan-400">Multi-Axis Assessment · 1–10 Scale</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">6. Capability Scorecard</h2>
+        <div class="flex flex-wrap gap-4 pt-1 text-xs font-semibold">
+          <span class="inline-flex items-center gap-2 text-slate-300"><span class="h-2.5 w-2.5 rounded-full bg-slate-400"></span>AWS AI-DLC v1</span>
+          <span class="inline-flex items-center gap-2 text-amber-300"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>AWS AI-DLC v2</span>
+          <span class="inline-flex items-center gap-2 text-cyan-300"><span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span>GitHub Spec Kit v1.5.1</span>
+        </div>
+      </header>
+      <div class="space-y-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>Deterministic Workflow Routing</span><span class="font-mono text-xs text-slate-400">3 · 10 · 6</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[30%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">3</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-full rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">10</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[60%] rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">6</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>End-to-End SDLC (Idea → Ops)</span><span class="font-mono text-xs text-slate-400">6 · 10 · 5</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[60%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">6</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-full rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">10</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[50%] rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">5</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>Low-Friction Modular Entry</span><span class="font-mono text-xs text-slate-400">4 · 6 · 10</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[40%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">4</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[60%] rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">6</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-full rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">10</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>Multi-Agent Specialization</span><span class="font-mono text-xs text-slate-400">3 · 9 · 4</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[30%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">3</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[90%] rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">9</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[40%] rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">4</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>Org Governance &amp; Overlays</span><span class="font-mono text-xs text-slate-400">3 · 7 · 10</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[30%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">3</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[70%] rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">7</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-full rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">10</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>Private / Offline Distribution</span><span class="font-mono text-xs text-slate-400">5 · 8 · 10</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[50%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">5</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[80%] rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">8</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-full rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">10</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-white"><span>Built-in Feedback / Sensors</span><span class="font-mono text-xs text-slate-400">3 · 9 · 6</span></div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-slate-400">v1</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[30%] rounded-full bg-slate-400"></div></div><span class="w-6 text-right font-mono text-slate-300">3</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-amber-300">v2</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[90%] rounded-full bg-amber-400"></div></div><span class="w-6 text-right font-mono text-amber-300">9</span></div>
+            <div class="flex items-center gap-3 text-[11px]"><span class="w-16 text-cyan-300">Spec Kit</span><div class="h-2 flex-1 rounded-full bg-slate-800"><div class="h-2 w-[60%] rounded-full bg-cyan-400"></div></div><span class="w-6 text-right font-mono text-cyan-300">6</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-amber-500/25 bg-slate-950 p-5">
+          <h3 class="text-sm font-bold text-amber-300">1. Generational Reliability Leap</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Moving from AI-DLC v1 to v2 eliminates models skipping steps, hallucinating workflow transitions, or forgetting approval gates mid-run.</p>
+        </div>
+        <div class="rounded-xl border border-cyan-500/25 bg-slate-950 p-5">
+          <h3 class="text-sm font-bold text-cyan-300">2. Spec Kit Wins Platform Friction</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Overlays, Bundles, private authenticated catalogs, and independent entry points make incremental rollout across heterogeneous repos dramatically easier.</p>
+        </div>
+        <div class="rounded-xl border border-teal-500/25 bg-slate-950 p-5">
+          <h3 class="text-sm font-bold text-teal-300">3. AI-DLC v2 Wins Lifecycle Depth</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Ideation, Operation, 14 agents, Sensors, the Learning Loop, and <code class="font-mono text-slate-300">aidlc-swarm</code> turn it into a complete AI-native operating model.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="differences" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-purple-400">Production Engineering Trade-Offs</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">7. The 4 Critical Architectural Differences</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">When evaluating these frameworks for real enterprise teams, four design decisions carry the greatest long-term impact.</p>
+      </header>
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="space-y-3 rounded-xl border border-slate-800 border-t-4 border-t-cyan-500 bg-slate-950 p-6">
+          <h3 class="text-lg font-bold text-white">1. Memory &amp; Continuous Learning</h3>
+          <ul class="space-y-2.5 text-sm leading-relaxed text-slate-300">
+            <li><strong class="text-slate-200">AI-DLC v1:</strong> Effectively stateless between runs unless humans manually update rules files.</li>
+            <li><strong class="text-amber-300">AI-DLC v2:</strong> Introduces a <strong class="text-white">Layered Learning Loop</strong>—human corrections become persistent rules in <code class="font-mono text-xs text-cyan-300">project.md</code>, promotable to team level with closest layer winning.</li>
+            <li><strong class="text-cyan-300">Spec Kit:</strong> Uses <code class="font-mono text-xs text-cyan-300">/speckit-constitution</code> and <strong class="text-white">Presets</strong>. Durable, auditable, and version-controlled—though less automatic than inline correction capture.</li>
+          </ul>
+        </article>
+        <article class="space-y-3 rounded-xl border border-slate-800 border-t-4 border-t-amber-500 bg-slate-950 p-6">
+          <h3 class="text-lg font-bold text-white">2. Handling Parallel Work</h3>
+          <ul class="space-y-2.5 text-sm leading-relaxed text-slate-300">
+            <li><strong class="text-slate-200">AI-DLC v1:</strong> Humans manually coordinated parallel Bolts across teams.</li>
+            <li><strong class="text-amber-300">AI-DLC v2:</strong> Ships <code class="font-mono text-xs text-amber-300">aidlc-swarm</code>, a stateless <strong class="text-white">deterministic arbiter</strong> that never writes code—it re-verifies parallel Units and merges them one at a time once autonomy is granted.</li>
+            <li><strong class="text-cyan-300">Spec Kit:</strong> Isolates each feature, bug, or assessment inside its own <code class="font-mono text-xs text-cyan-300">.specify/</code> folder in Git, relying on standard PR workflows for concurrency.</li>
+          </ul>
+        </article>
+        <article class="space-y-3 rounded-xl border border-slate-800 border-t-4 border-t-purple-500 bg-slate-950 p-6">
+          <h3 class="text-lg font-bold text-white">3. Customization Without Forking</h3>
+          <ul class="space-y-2.5 text-sm leading-relaxed text-slate-300">
+            <li><strong class="text-amber-300">AI-DLC v2:</strong> Drop in a Markdown stage with typed frontmatter, tag scopes, and run <code class="font-mono text-xs text-amber-300">compile</code> + <code class="font-mono text-xs text-amber-300">/aidlc --doctor</code>. Optional plugins compose onto core.</li>
+            <li><strong class="text-cyan-300">Spec Kit:</strong> Built for multi-team platform governance with <strong class="text-white">Overlays</strong> (patch workflows without forking), <strong class="text-white">Extensions &amp; Hooks</strong>, and <strong class="text-white">Artifact Inventory</strong> to trace which layer owns every command, template, or script.</li>
+          </ul>
+        </article>
+        <article class="space-y-3 rounded-xl border border-slate-800 border-t-4 border-t-rose-500 bg-slate-950 p-6">
+          <h3 class="text-lg font-bold text-white">4. Security &amp; Supply Chain</h3>
+          <ul class="space-y-2.5 text-sm leading-relaxed text-slate-300">
+            <li><strong class="text-amber-300">AI-DLC v2:</strong> Signed native <code class="font-mono text-xs text-amber-300">aidlc</code> CLI binary (no Node/Bun runtime required on the default path) with mirror and offline install support across 6 major harnesses.</li>
+            <li><strong class="text-cyan-300">Spec Kit:</strong> Python 3.11+ via <code class="font-mono text-xs text-cyan-300">uv</code>. <strong class="text-rose-300">Important security note:</strong> GitHub explicitly warns that <em>community catalogs are not audited or endorsed by GitHub</em>—always audit third-party source and host curated <strong class="text-white">private authenticated catalogs</strong> before broad rollout.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="decision" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-teal-400">Adoption Playbook</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">8. Decision Framework: Which Should You Adopt?</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">Start from one fundamental organizational question: are you replacing your SDLC engine, or layering governance onto the one you already have?</p>
+      </header>
+      <div class="space-y-6">
+        <div class="mx-auto max-w-2xl rounded-xl border border-slate-700 bg-slate-950 p-5 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Question 1</div>
+          <div class="mt-1 text-base font-bold text-white sm:text-lg">Are you replacing Scrum/Agile with an end-to-end AI-native SDLC?</div>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="space-y-4 rounded-xl border border-amber-500/30 bg-slate-950 p-5">
+            <div class="inline-flex rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300">YES → Full-Lifecycle Path</div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900 p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Question 2</div>
+              <div class="mt-1 text-sm font-bold text-white">Already using AWS AI-DLC v1?</div>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-lg border border-amber-500/40 bg-amber-950/30 p-4">
+                <div class="text-xs font-bold uppercase text-amber-300">Yes · Upgrade</div>
+                <div class="mt-1 text-sm font-bold text-white">AWS AI-DLC v2</div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-300">Deterministic engine + Sensors + <code class="font-mono">Classic v1</code> profile.</p>
+              </div>
+              <div class="rounded-lg border border-orange-500/40 bg-orange-950/30 p-4">
+                <div class="text-xs font-bold uppercase text-orange-300">No · Adopt</div>
+                <div class="mt-1 text-sm font-bold text-white">AWS AI-DLC v2</div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-300">5 phases, 14 agents, full Idea → Ops traceability.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4 rounded-xl border border-cyan-500/30 bg-slate-950 p-5">
+            <div class="inline-flex rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300">NO → Keep Existing SDLC</div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900 p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Question 3</div>
+              <div class="mt-1 text-sm font-bold text-white">Need multi-repo governance, private catalogs &amp; no-fork overlays?</div>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-lg border border-cyan-500/40 bg-cyan-950/30 p-4">
+                <div class="text-xs font-bold uppercase text-cyan-300">Yes · Platform</div>
+                <div class="mt-1 text-sm font-bold text-white">Spec Kit v1.5.1</div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-300">Presets, Overlays, Bundles &amp; independent entry points.</p>
+              </div>
+              <div class="rounded-lg border border-teal-500/40 bg-teal-950/30 p-4">
+                <div class="text-xs font-bold uppercase text-teal-300">No · Fast Guardrails</div>
+                <div class="mt-1 text-sm font-bold text-white">Spec Kit Core + Ext</div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-300">SDD + Bug/Assess Extensions living cleanly in <code class="font-mono">.specify/</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verdict" class="space-y-8 rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-8">
+      <header class="space-y-3">
+        <div class="text-sm font-semibold uppercase tracking-wider text-teal-400">Executive Recommendation</div>
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">9. Final Verdict &amp; The Bottom Line</h2>
+        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">Match the architecture to your organizational context—including the pragmatic hybrid pattern.</p>
+      </header>
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full min-w-[680px] border-collapse text-left text-sm text-slate-300">
+          <thead class="bg-slate-950 text-xs uppercase tracking-wider">
+            <tr>
+              <th scope="col" class="p-4 text-slate-400">Scenario</th>
+              <th scope="col" class="border-l border-slate-800 p-4 text-teal-400">Best Choice</th>
+              <th scope="col" class="border-l border-slate-800 p-4 text-slate-400">Why</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Upgrading from AI-DLC v1</th>
+              <td class="border-l border-slate-800 p-4 font-bold text-amber-300">AWS AI-DLC v2</td>
+              <td class="border-l border-slate-800 p-4">Keeps vocabulary and rituals (via the <code class="font-mono text-xs">Classic</code> profile) while replacing fragile LLM routing with a deterministic state machine, Sensors, and Learning Loop.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Greenfield / AWS-heavy enterprise system</th>
+              <td class="border-l border-slate-800 p-4 font-bold text-amber-300">AWS AI-DLC v2</td>
+              <td class="border-l border-slate-800 p-4">Full traceability from <code class="font-mono text-xs">Intent</code> → <code class="font-mono text-xs">Unit of Work</code> → <code class="font-mono text-xs">Deployment Unit</code> → <code class="font-mono text-xs">Operations</code> with AWS MCP grounding and 14 specialized agents.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Platform team serving heterogeneous repos</th>
+              <td class="border-l border-slate-800 p-4 font-bold text-cyan-300">GitHub Spec Kit (v1.5.1)</td>
+              <td class="border-l border-slate-800 p-4">Unmatched layering model (Presets, Overlays, Bundles, private/air-gapped catalogs) without forcing teams to rename their ceremonies.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 font-semibold text-white">Low-friction pilot on an existing repo</th>
+              <td class="border-l border-slate-800 p-4 font-bold text-cyan-300">GitHub Spec Kit (v1.5.1)</td>
+              <td class="border-l border-slate-800 p-4">Adopt just <code class="font-mono text-xs">bug</code> (<code class="font-mono text-xs">assess → fix → test</code>) or <code class="font-mono text-xs">assess</code> (<code class="font-mono text-xs">go / clarify / kill</code>) in minutes with zero methodology lock-in.</td>
+            </tr>
+            <tr class="bg-teal-950/20">
+              <th scope="row" class="p-4 font-semibold text-white">Hybrid approach (Best of Both)</th>
+              <td class="border-l border-slate-800 p-4 font-bold text-teal-300">Spec Kit + AI-DLC v2</td>
+              <td class="border-l border-slate-800 p-4">Use <strong class="text-white">Spec Kit</strong>&apos;s Idea Assessment and private catalog governance for lightweight intake and cross-repo standards, and <strong class="text-white">AI-DLC v2</strong> for full-lifecycle, high-rigor production systems.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="space-y-3 rounded-xl border border-cyan-500/40 bg-gradient-to-r from-amber-950/40 via-slate-950 to-cyan-950/50 p-6 text-center">
+        <div class="text-xs font-bold uppercase tracking-wider text-cyan-400">The Bottom Line</div>
+        <div class="text-lg font-extrabold leading-relaxed text-white sm:text-2xl">Structured AI engineering is no longer about better mega-prompts—it&apos;s about <span class="bg-gradient-to-r from-amber-400 to-cyan-400 bg-clip-text text-transparent">systems engineering around the model</span>.</div>
+        <p class="mx-auto max-w-3xl text-sm leading-relaxed text-slate-400">
+          AWS AI-DLC v2 bets on a deterministic, full-lifecycle AI operating model. GitHub Spec Kit (v1.5.1) bets on composable platform engineering. The right answer depends on whether you want to <strong class="text-slate-200">replace your SDLC engine</strong>—or <strong class="text-slate-200">upgrade the rails around the one you already have</strong>.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs text-slate-400">
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#AIEngineering</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#SoftwareArchitecture</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#AWS</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#GitHub</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#CloudArchitecture</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#PlatformEngineering</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#AgenticAI</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#SDLC</span>
+        <span class="rounded-full border border-slate-800 bg-slate-950 px-3 py-1">#EnterpriseAI</span>
+      </div>
+    </section>
+  </main>
+</div>

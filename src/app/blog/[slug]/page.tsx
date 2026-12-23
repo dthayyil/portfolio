@@ -61,8 +61,42 @@ function VisualArticle({ post }: { post: Post }) {
                 </span>
               </>
             )}
+            {post.externalUrl && (
+              <a
+                href={post.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0A66C2]/50 bg-[#0A66C2]/15 px-3 py-1 font-semibold text-sky-300 transition-colors hover:border-[#0A66C2] hover:bg-[#0A66C2]/25 hover:text-white"
+              >
+                <Linkedin className="h-3.5 w-3.5 fill-current" />
+                <span>Read on LinkedIn</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
         </div>
+
+        {post.externalUrl && (
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#0A66C2]/35 bg-gradient-to-r from-[#0A66C2]/15 via-slate-900/90 to-slate-900/90 p-5 sm:flex-row sm:items-center">
+            <div>
+              <p className="flex items-center gap-2 text-sm font-semibold text-white">
+                <Linkedin className="h-4 w-4 text-[#0A66C2] fill-current" />
+                Also published on LinkedIn
+              </p>
+              <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+                Join the discussion, share feedback, and read the companion LinkedIn article.
+              </p>
+            </div>
+            <a
+              href={post.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#0A66C2] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#004182]"
+            >
+              Read on LinkedIn <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Render HTML content directly */}
@@ -84,6 +118,16 @@ function VisualArticle({ post }: { post: Post }) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {post.externalUrl && (
+              <a
+                href={post.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#0A66C2]/50 bg-[#0A66C2]/20 px-5 py-2.5 text-sm font-semibold text-sky-200 transition-colors hover:bg-[#0A66C2] hover:text-white"
+              >
+                <Linkedin className="h-4 w-4 fill-current" /> Read on LinkedIn <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
             <Link
               href="/blog/"
               className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
