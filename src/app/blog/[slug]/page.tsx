@@ -238,6 +238,7 @@ export default async function PostPage({
 
   // Check if this is a visual/HTML article
   const isVisual = post.visual === true || post.content.trim().startsWith("<");
+  const indexable = isIndexablePost(post);
   const related = getRelatedPosts(post, 3);
   const canonicalUrl = `${site.url}/blog/${slug}/`;
 
@@ -317,14 +318,18 @@ export default async function PostPage({
   // Standard MDX articles
   return (
     <article className="container-page min-h-screen max-w-3xl pb-24 pt-32">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      {indexable && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+          />
+        </>
+      )}
       <div className="flex items-center justify-between">
         <Link
           href="/blog/"
