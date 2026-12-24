@@ -54,7 +54,7 @@ export default function BlogIndex() {
                   target: "_blank",
                   rel: "noopener noreferrer",
                 }
-              : { href: `/blog/${post.slug}` };
+              : { href: `/blog/${post.slug}/` };
 
             return (
               <CardWrapper

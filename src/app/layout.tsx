@@ -22,20 +22,20 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Deepak Thayyil — Principal Software Engineer | Cloud Architect | AI-Native Engineering`,
-    template: `%s · Deepak Thayyil`,
+    default: `Deepak T (Deepak Thayyil) — Principal Software Engineer | Cloud Architect`,
+    template: `%s · Deepak T (Deepak Thayyil)`,
   },
   description:
-    "Deepak Thayyil — Principal Software Engineer & Cloud Architect helping organisations modernise software delivery through Platform Engineering, AI-Augmented Development (AI-DLC), Cloud-Native Architecture and Intelligent Automation.",
+    "Deepak T (Deepak Thayyil) — Principal Software Engineer & Cloud Architect in Bengaluru. AI-DLC, GitHub Copilot enablement, Platform Engineering, AWS, Azure, Kubernetes and agentic workflows.",
   keywords: [...site.keywords],
   authors: [{ name: site.fullName, url: site.url }],
   creator: site.fullName,
-  alternates: { canonical: site.url },
+  alternates: { canonical: `${site.url}/` },
   openGraph: {
     type: "website",
-    url: site.url,
-    siteName: `Deepak Thayyil — AI-Native Engineering`,
-    title: `Deepak Thayyil — Principal Software Engineer | Cloud Architect`,
+    url: `${site.url}/`,
+    siteName: `Deepak T (Deepak Thayyil) — AI-Native Engineering`,
+    title: `Deepak T (Deepak Thayyil) — Principal Software Engineer | Cloud Architect`,
     description:
       "Building the future of AI-native engineering: Platform Engineering, AI-DLC, GitHub Copilot enablement, Cloud-Native Architecture and DevOps governance.",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@deepakthayyil",
     creator: "@deepakthayyil",
-    title: `Deepak Thayyil — Principal Software Engineer | Cloud Architect`,
+    title: `Deepak T (Deepak Thayyil) — Principal Software Engineer | Cloud Architect`,
     description:
       "AI-Native Engineering Leader — Platform Engineering, AI-DLC, GitHub Copilot, Cloud-Native Architecture.",
   },
@@ -64,30 +64,40 @@ const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.fullName,
-  alternateName: site.name,
-  jobTitle: "Principal Software Engineer",
-  url: site.url,
-  image: `${site.url}/deepak-profile.webp`,
-  email: site.email,
-  sameAs: [
-    site.socials.linkedin,
-    site.socials.github,
-    site.url,
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.fullName,
+      alternateName: site.name,
+      jobTitle: site.role,
+      url: `${site.url}/`,
+      image: `${site.url}/deepak-profile.webp`,
+      email: site.email,
+      sameAs: [site.socials.linkedin, site.socials.github],
+      worksFor: {
+        "@type": site.worksFor.type,
+        name: site.worksFor.name,
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bengaluru",
+        addressCountry: "IN",
+      },
+      knowsAbout: site.keywords,
+      description:
+        "Deepak T (Deepak Thayyil) is a Principal Software Engineer and Cloud Architect specialising in AI-DLC, Platform Engineering, GitHub Copilot Enablement and Cloud-Native Architecture.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: `${site.name} (${site.fullName})`,
+      alternateName: [site.fullName, site.name],
+      publisher: { "@id": `${site.url}/#person` },
+      inLanguage: "en",
+    },
   ],
-  worksFor: {
-    "@type": site.worksFor.type,
-    name: site.worksFor.name,
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bengaluru",
-    addressCountry: "IN",
-  },
-  knowsAbout: site.keywords,
-  description:
-    "Deepak Thayyil is a Principal Software Engineer and Cloud Architect specialising in AI-DLC, Platform Engineering, GitHub Copilot Enablement and Cloud-Native Architecture.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

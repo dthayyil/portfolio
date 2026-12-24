@@ -26,7 +26,7 @@ export function ThoughtLeadership({ posts }: { posts: PostMeta[] }) {
           description="Notes on AI-DLC, GitHub Copilot, agentic engineering, platform engineering, Azure AI and developer experience."
         />
         <Link
-          href="/blog"
+          href="/blog/"
           className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/60 px-4 py-2 text-sm font-medium transition-colors hover:border-brand/50"
         >
           All articles <ArrowUpRight className="h-4 w-4" />
@@ -52,7 +52,7 @@ export function ThoughtLeadership({ posts }: { posts: PostMeta[] }) {
                   target: "_blank",
                   rel: "noopener noreferrer",
                 }
-              : { href: `/blog/${post.slug}` };
+              : { href: `/blog/${post.slug}/` };
 
             return (
               <motion.div key={post.slug} variants={staggerItem} whileHover={{ y: -4 }}>
