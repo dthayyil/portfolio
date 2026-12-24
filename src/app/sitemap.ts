@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { getIndexablePosts } from "@/lib/blog";
 import { site } from "@/content/site";
 
 export const dynamic = "force-static";
@@ -22,13 +22,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // getAllPosts() merges MDX local posts + LinkedIn articles — no entries missed
-  const posts = getAllPosts().map((post) => ({
-    url: `${base}/blog/${post.slug}/`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-    lastModified: post.date ? new Date(post.date).toISOString() : undefined,
-  }));
+  // Only include full-content on-site articles (exclude thin LinkedIn redirect stubs)
+  const posts = getIndexablePosts().map((post) => {
+    const parsedDate = post.date ? new Date(post.date) : null;
+    const validDate =
+      parsedDate && Number.isFinite(parsedDate.getTime())
+        ? parsedDate.toISOString()
+        : undefined;
+    return {
+      url: `${base}/blog/${post.slug}/`,
+      changeFrequency: "monthly" as const,
+      priority: post.featured ? 0.8 : 0.7,
+      lastModified: validDate,
+    };
+  });
 
   return [...routes, ...posts];
 }

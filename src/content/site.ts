@@ -6,8 +6,8 @@
 export const site = {
   name: "Deepak T",
   fullName: "Deepak Thayyil",
-  role: "Principal Software Engineer",
-  brand: "Principal Software Engineer · Cloud Architect · AI-Native Engineering Leader",
+  role: "Senior Principal Software Engineer",
+  brand: "Senior Principal Software Engineer · Cloud Architect · AI-Native Engineering Leader",
   domain: "deepakthayyil.online",
   url: "https://deepakthayyil.online",
   email: "dthayyil@gmail.com",
@@ -23,7 +23,7 @@ export const site = {
   },
   keywords: [
     "Deepak Thayyil",
-    "Principal Software Engineer",
+    "Senior Principal Software Engineer",
     "Cloud Architect",
     "AI-DLC",
     "GitHub Copilot",
@@ -40,7 +40,7 @@ export const site = {
 export const hero = {
   headline: "Building the Future of AI-Native Engineering",
   subheadline:
-    "Principal Software Engineer helping organisations modernise software delivery through Platform Engineering, AI-Augmented Development, Cloud-Native Architecture and Intelligent Automation.",
+    "Senior Principal Software Engineer helping organisations modernise software delivery through Platform Engineering, AI-Augmented Development, Cloud-Native Architecture and Intelligent Automation.",
   primaryCta: { label: "View Projects", href: "#projects" },
   secondaryCta: { label: "Read Articles", href: "#thought-leadership" },
   badges: [
@@ -58,7 +58,7 @@ export const hero = {
 
 // Section 2 — Work Life Visual Map
 export const workMap = {
-  center: { id: "core", label: "Deepak T", sub: "Principal Software Engineer" },
+  center: { id: "core", label: "Deepak T", sub: "Senior Principal Software Engineer" },
   nodes: [
     { id: "platform", label: "Platform Engineering", color: "#22d3ee" },
     { id: "ai", label: "AI Development", color: "#8b5cf6" },
@@ -78,7 +78,7 @@ export const about = {
   eyebrow: "About",
   title: "15+ years turning complex systems into simple, scalable platforms",
   paragraphs: [
-    "I'm a Principal Software Engineer and Cloud Architect with over 15 years of experience designing and delivering enterprise-grade software. I help engineering organisations modernise how they build, ship and govern software — pairing cloud-native architecture with an AI-native development lifecycle.",
+    "I'm a Senior Principal Software Engineer and Cloud Architect with over 15 years of experience designing and delivering enterprise-grade software. I help engineering organisations modernise how they build, ship and govern software — pairing cloud-native architecture with an AI-native development lifecycle.",
     "My work spans large-scale healthcare platforms, microservices modernisation and platform engineering initiatives that raise developer productivity and release confidence. I care about the whole delivery system: architecture, automation, quality, security and the developer experience that ties them together.",
     "Lately I'm focused on the AI-Driven Development Lifecycle (AI-DLC) — bringing GitHub Copilot, agentic workflows and intelligent automation into the way teams design, review, test and release software safely at scale.",
   ],
@@ -283,7 +283,7 @@ export const timeline = [
   },
   {
     period: "Now",
-    role: "Principal Software Engineer",
+    role: "Senior Principal Software Engineer",
     desc: "Drive platform engineering and the AI-Driven Development Lifecycle — governed Copilot, agentic workflows, release governance.",
   },
 ];

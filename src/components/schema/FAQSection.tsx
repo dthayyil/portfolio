@@ -5,7 +5,7 @@ export const FAQ_DATA = [
   {
     question: "What is your primary expertise as a Software Engineer?",
     answer:
-      "I specialize as a Principal Software Engineer and Cloud Architect with 15+ years of experience in designing enterprise-grade software. My expertise spans .NET Core microservices, Kubernetes-based platform engineering, AI-augmented development workflows (AI-DLC), and Cloud-Native Architecture on AWS and Azure platforms.",
+      "I specialize as a Senior Principal Software Engineer and Cloud Architect with 15+ years of experience in designing enterprise-grade software. My expertise spans .NET Core microservices, Kubernetes-based platform engineering, AI-augmented development workflows (AI-DLC), and Cloud-Native Architecture on AWS and Azure platforms.",
   },
   {
     question: "What is AI-Driven Development Lifecycle (AI-DLC) and how do you implement it?",
@@ -15,7 +15,7 @@ export const FAQ_DATA = [
   {
     question: "Are you open to opportunities in Europe with visa sponsorship?",
     answer:
-      "Yes, I am actively seeking Software Architect / Principal Engineer roles in Europe and am open to visa sponsorship & relocation. My background in healthcare domain (medical device firmware gateway, FDA-regulated environment) provides unique expertise for digital health and property-tech sectors.",
+      "Yes, I am actively seeking Software Architect / Senior Principal Engineer roles in Europe and am open to visa sponsorship & relocation. My background in healthcare domain (medical device firmware gateway, FDA-regulated environment) provides unique expertise for digital health and property-tech sectors.",
   },
   {
     question: "What industries do you specialize in?",
@@ -50,20 +50,23 @@ export default function FAQSection() {
       </div>
       
       {/* JSON-LD FAQ Schema */}
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": FAQ_DATA.map(({ question, answer }) => ({
-            "@type": "Question",
-            "name": question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": answer,
-            },
-          })),
-        })}
-      </script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ_DATA.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: answer,
+              },
+            })),
+          }),
+        }}
+      />
     </Section>
   );
 }

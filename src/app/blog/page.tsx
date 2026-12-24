@@ -12,17 +12,51 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${site.url}/blog/`,
-    title: "Articles by Deepak Thayyil — AI-Native Engineering",
+    title: "Articles by Deepak T (Deepak Thayyil) — AI-Native Engineering",
     description:
       "Thought leadership on AI-DLC, GitHub Copilot, agentic workflows, platform engineering and developer experience.",
+    images: [{ url: `${site.url}/opengraph-image`, alt: "Articles by Deepak T (Deepak Thayyil)" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Articles by Deepak T (Deepak Thayyil) — AI-Native Engineering",
+    description:
+      "Thought leadership on AI-DLC, GitHub Copilot, agentic workflows, platform engineering and developer experience.",
+    images: [`${site.url}/opengraph-image`],
   },
 };
 
 export default function BlogIndex() {
   const posts = getAllPosts();
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${site.url}/blog/#collection`,
+        url: `${site.url}/blog/`,
+        name: "Articles by Deepak Thayyil",
+        description:
+          "Thought leadership by Deepak Thayyil on AI-DLC, GitHub Copilot, agentic engineering, platform engineering, Azure AI and developer experience.",
+        author: { "@id": `${site.url}/#person` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Articles", item: `${site.url}/blog/` },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="container-page min-h-screen pb-24 pt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-sm text-fg-muted transition-colors hover:text-fg"
@@ -54,7 +88,7 @@ export default function BlogIndex() {
                   target: "_blank",
                   rel: "noopener noreferrer",
                 }
-              : { href: `/blog/${post.slug}` };
+              : { href: `/blog/${post.slug}/` };
 
             return (
               <CardWrapper
@@ -72,7 +106,8 @@ export default function BlogIndex() {
                   </div>
                   {post.source === "linkedin" && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0A66C2]">
-                      <Linkedin className="h-3.5 w-3.5 fill-current" /> LinkedIn
+                      <Linkedin className="h-3.5 w-3.5 fill-current" />
+                      {isExternal ? "LinkedIn" : "Also on LinkedIn"}
                     </span>
                   )}
                 </div>

@@ -3,7 +3,7 @@ import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { EngineeringValues } from "@/components/sections/engineering-values";
 import { FocusAreas } from "@/components/sections/focus-areas";
-import { getLatestPosts } from "@/lib/blog";
+import { getHomepagePosts } from "@/lib/blog";
 
 const WorkLifeMap = dynamic(() =>
   import("@/components/sections/work-life-map").then((mod) => mod.WorkLifeMap)
@@ -32,7 +32,7 @@ const Contact = dynamic(() =>
 const FAQSection = dynamic(() => import("@/components/schema/FAQSection"));
 
 export default function HomePage() {
-  const posts = getLatestPosts(6);
+  const posts = getHomepagePosts(6);
 
   return (
     <>

@@ -35,7 +35,7 @@ export function Contact() {
             together
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-fg-muted">
-            Open to Principal Engineer roles, platform &amp; AI-DLC consulting, and
+            Open to Senior Principal Engineer roles, platform &amp; AI-DLC consulting, and
             speaking on AI-native engineering.
           </p>
 

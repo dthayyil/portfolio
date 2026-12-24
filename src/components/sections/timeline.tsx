@@ -10,7 +10,7 @@ export function Timeline() {
     <Section id="timeline">
       <SectionHeading
         eyebrow="Career Journey"
-        title="Developer → Principal Engineer"
+        title="Developer → Senior Principal Engineer"
         description="Fifteen years of compounding scope — from shipping features to shaping how organisations engineer software."
       />
 

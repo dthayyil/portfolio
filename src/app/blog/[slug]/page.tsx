@@ -5,11 +5,19 @@ import { ArrowLeft, Clock, ExternalLink, Linkedin } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
-import { getPostBySlug, getPostSlugs, formatDate, Post } from "@/lib/blog";
+import {
+  getPostBySlug,
+  getPostSlugs,
+  getRelatedPosts,
+  isIndexablePost,
+  formatDate,
+  Post,
+  PostMeta,
+} from "@/lib/blog";
 import { site } from "@/content/site";
 
 // VisualArticle component for full HTML articles
-function VisualArticle({ post }: { post: Post }) {
+function VisualArticle({ post, related }: { post: Post; related: PostMeta[] }) {
   // Remove HTML comments, normalize landmarks, and convert markdown horizontal rules to <hr>
   const processedContent = post.content
     .replace(/<!--[\s\S]*?-->/g, "") // Remove HTML comments
@@ -106,7 +114,38 @@ function VisualArticle({ post }: { post: Post }) {
       />
 
       {/* Bottom Navigation & Next Steps */}
-      <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 pb-24 sm:px-6 lg:px-8">
+        {related.length > 0 && (
+          <section aria-labelledby="related-reading-heading" className="space-y-4">
+            <h2 id="related-reading-heading" className="text-xl font-bold text-white">
+              Related Reading
+            </h2>
+            <div className="grid gap-4 md:grid-cols-3">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/blog/${item.slug}/`}
+                  className="group flex flex-col rounded-2xl border border-slate-800 bg-slate-900/60 p-5 transition-colors hover:border-cyan-500/50 hover:bg-slate-900"
+                >
+                  <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <span className="rounded-full border border-cyan-500/30 bg-cyan-950/60 px-2 py-0.5 font-medium text-cyan-300">
+                      {item.category}
+                    </span>
+                    <span>·</span>
+                    <span>{item.readingTime}</span>
+                  </div>
+                  <h3 className="mt-3 text-base font-semibold leading-snug text-white transition-colors group-hover:text-cyan-300">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-400 line-clamp-3">
+                    {item.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8 backdrop-blur">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-400">
@@ -159,19 +198,31 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
+  const indexable = isIndexablePost(post);
+  const canonicalUrl = `${site.url}/blog/${slug}/`;
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `${site.url}/blog/${slug}/` },
+    alternates: { canonical: canonicalUrl },
     authors: [{ name: site.fullName, url: site.url }],
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.description,
-      url: `${site.url}/blog/${slug}/`,
+      url: canonicalUrl,
+      images: [{ url: `${site.url}/opengraph-image`, alt: post.title }],
       ...(post.date ? { publishedTime: post.date } : {}),
       tags: post.tags,
       authors: [site.fullName],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [`${site.url}/opengraph-image`],
     },
   };
 }
@@ -187,27 +238,64 @@ export default async function PostPage({
 
   // Check if this is a visual/HTML article
   const isVisual = post.visual === true || post.content.trim().startsWith("<");
+  const indexable = isIndexablePost(post);
+  const related = getRelatedPosts(post, 3);
+  const canonicalUrl = `${site.url}/blog/${slug}/`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
+    image: `${site.url}/opengraph-image`,
     datePublished: post.date || undefined,
     dateModified: post.date || undefined,
-    url: `${site.url}/blog/${slug}/`,
+    url: canonicalUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    articleSection: post.category,
     author: {
       "@type": "Person",
       name: site.fullName,
+      alternateName: site.name,
       url: site.url,
+      sameAs: [site.socials.linkedin, site.socials.github],
     },
     publisher: {
       "@type": "Person",
       name: site.fullName,
+      alternateName: site.name,
       url: site.url,
     },
     keywords: post.tags?.join(", "),
     inLanguage: "en",
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${site.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Articles",
+        item: `${site.url}/blog/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: canonicalUrl,
+      },
+    ],
   };
 
   // Visual articles: Full HTML with custom styling and dedicated chrome
@@ -218,7 +306,11 @@ export default async function PostPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
         />
-        <VisualArticle post={post} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <VisualArticle post={post} related={related} />
       </>
     );
   }
@@ -226,10 +318,18 @@ export default async function PostPage({
   // Standard MDX articles
   return (
     <article className="container-page min-h-screen max-w-3xl pb-24 pt-32">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
+      {indexable && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+          />
+        </>
+      )}
       <div className="flex items-center justify-between">
         <Link
           href="/blog/"
@@ -304,7 +404,30 @@ export default async function PostPage({
         />
       </div>
 
-      <div className="mt-16 border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      {related.length > 0 && (
+        <section aria-labelledby="mdx-related-heading" className="mt-16 border-t border-border pt-10">
+          <h2 id="mdx-related-heading" className="text-lg font-semibold text-fg">
+            Related Reading
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {related.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/blog/${item.slug}/`}
+                className="card card-hover group flex flex-col p-4"
+              >
+                <span className="text-xs font-medium text-brand">{item.category}</span>
+                <h3 className="mt-2 text-sm font-semibold leading-snug transition-colors group-hover:text-brand">
+                  {item.title}
+                </h3>
+                <span className="mt-auto pt-3 text-xs text-fg-muted">{item.readingTime}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-12 border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link
           href="/blog/"
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-2/60 px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:border-brand/50 hover:text-brand"

@@ -120,6 +120,43 @@ export function getAllPosts(): Post[] {
   );
 }
 
+export function isIndexablePost(post: PostMeta): boolean {
+  return post.source === "local" || post.visual === true;
+}
+
+export function getIndexablePosts(): Post[] {
+  return getAllPosts().filter(isIndexablePost);
+}
+
+export function getHomepagePosts(n = 6): PostMeta[] {
+  const all = getAllPosts();
+  const indexable = all.filter(isIndexablePost);
+  const external = all.filter((p) => !isIndexablePost(p));
+  return [...indexable, ...external]
+    .slice(0, n)
+    .map(({ content: _content, ...meta }) => meta);
+}
+
+export function getRelatedPosts(current: PostMeta, n = 3): PostMeta[] {
+  const currentTags = new Set(current.tags.map((t) => t.toLowerCase()));
+  return getIndexablePosts()
+    .filter((p) => p.slug !== current.slug)
+    .map((post) => {
+      const sharedTags = post.tags.reduce(
+        (acc, t) => acc + (currentTags.has(t.toLowerCase()) ? 1 : 0),
+        0,
+      );
+      const sameCategory = post.category === current.category ? 1 : 0;
+      return { post, score: sharedTags * 2 + sameCategory };
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return +new Date(b.post.date) - +new Date(a.post.date);
+    })
+    .slice(0, n)
+    .map(({ post: { content: _content, ...meta } }) => meta);
+}
+
 export function getLatestPosts(n = 6): PostMeta[] {
   return getAllPosts()
     .slice(0, n)
