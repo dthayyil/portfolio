@@ -48,7 +48,7 @@ export function WhatIWorkWith() {
           <g transform={`translate(${CX} ${CY})`}>
             <circle r={46} fill="url(#ecoGrad)" />
             <text textAnchor="middle" y={-2} className="fill-white text-[12px] font-bold">Deepak T</text>
-            <text textAnchor="middle" y={13} className="fill-white/70 text-[8px]">Principal Engineer</text>
+            <text textAnchor="middle" y={13} className="fill-white/70 text-[8px]">Senior Principal Engineer</text>
           </g>
 
           {nodes.map((n, i) => (

@@ -2,7 +2,7 @@
   "name": "deepak-portfolio",
   "version": "2.0.0",
   "private": true,
-  "description": "Deepak T — Principal Software Engineer | Cloud Architect | AI-Native Engineering Leader",
+  "description": "Deepak T — Senior Principal Software Engineer | Cloud Architect | AI-Native Engineering Leader",
   "scripts": {
     "dev": "next dev",
     "scrape-linkedin": "node ./scripts/scrape-linkedin.mjs",

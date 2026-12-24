@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "Deepak T — Principal Software Engineer | Cloud Architect | AI-Native Engineering";
+export const alt = "Deepak T — Senior Principal Software Engineer | Cloud Architect | AI-Native Engineering";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -57,7 +57,7 @@ export default function OpengraphImage() {
             AI-Native Engineering
           </div>
           <div style={{ marginTop: 28, color: "#94a3b8", fontSize: 30 }}>
-            Deepak T · Principal Software Engineer · Cloud Architect
+            Deepak T · Senior Principal Software Engineer · Cloud Architect
           </div>
         </div>
       </div>

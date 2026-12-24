@@ -130,7 +130,7 @@ export function WorkLifeMap() {
                 {workMap.center.label}
               </text>
               <text textAnchor="middle" y={14} className="fill-white/70 text-[8px]">
-                Principal Engineer
+                Senior Principal Engineer
               </text>
             </g>
 

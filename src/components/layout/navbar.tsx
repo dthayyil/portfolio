@@ -89,7 +89,7 @@ export function Navbar() {
             </span>
             <span className="text-sm font-semibold tracking-tight">
               {site.name}
-              <span className="ml-1 hidden text-fg-muted sm:inline">/ Principal Engineer</span>
+              <span className="ml-1 hidden text-fg-muted sm:inline">/ Senior Principal Engineer</span>
             </span>
           </Link>
 
