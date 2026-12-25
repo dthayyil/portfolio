@@ -1,5 +1,20 @@
 [
   {
+    "slug": "linkedin-beyond-vibe-coding-aws-ai-dlc-v1-vs-v2-vs-github-s",
+    "title": "Beyond Vibe Coding: AWS AI-DLC v1 vs. v2 vs. GitHub Spec Kit — A Deep Architectural Breakdown",
+    "description": "Beyond Vibe Coding: AWS AI-DLC v1 vs. v2 vs. GitHub Spec Kit — A Deep Architectural Breakdown",
+    "date": "2026-12-23T05:11:39.000Z",
+    "category": "LinkedIn Article",
+    "tags": [
+      "LinkedIn",
+      "Thought Leadership"
+    ],
+    "readingTime": "5 min read",
+    "featured": true,
+    "externalUrl": "https://www.linkedin.com/pulse/beyond-vibe-coding-aws-ai-dlc-v1-vs-v2-github-spec-kit-deepak-t-7rljc/",
+    "source": "linkedin"
+  },
+  {
     "slug": "linkedin-i-m-using-aws-ai-dlc-so-i-spent-some-time-explorin",
     "title": "I’m Using AWS AI-DLC—So I Spent Some Time Exploring GitHub’s Spec Kit. Here’s What I Found.",
     "description": "I’m Using AWS AI-DLC—So I Spent Some Time Exploring GitHub’s Spec Kit. Here’s What I Found.",
@@ -25,7 +40,7 @@
       "Thought Leadership"
     ],
     "readingTime": "5 min read",
-    "featured": true,
+    "featured": false,
     "externalUrl": "https://www.linkedin.com/pulse/porting-ai-dlc-1x-project-2x-deepak-t-oqusc/",
     "source": "linkedin"
   },
