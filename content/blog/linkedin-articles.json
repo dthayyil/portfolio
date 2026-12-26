@@ -1,5 +1,20 @@
 [
   {
+    "slug": "linkedin-probabilistic-proposes-deterministic-decides-ai-ag",
+    "title": "Probabilistic Proposes, Deterministic Decides: Designing Evidence-Gated AI Agents",
+    "description": "Probabilistic Proposes, Deterministic Decides: Designing Evidence-Gated AI Agents",
+    "date": "2026-12-26T12:55:15.000Z",
+    "category": "LinkedIn Article",
+    "tags": [
+      "LinkedIn",
+      "Thought Leadership"
+    ],
+    "readingTime": "5 min read",
+    "featured": true,
+    "externalUrl": "https://www.linkedin.com/pulse/probabilistic-proposes-deterministic-decides-ai-agents-deepak-thayyil-iipnc/",
+    "source": "linkedin"
+  },
+  {
     "slug": "linkedin-beyond-vibe-coding-aws-ai-dlc-v1-vs-v2-vs-github-s",
     "title": "Beyond Vibe Coding: AWS AI-DLC v1 vs. v2 vs. GitHub Spec Kit — A Deep Architectural Breakdown",
     "description": "Beyond Vibe Coding: AWS AI-DLC v1 vs. v2 vs. GitHub Spec Kit — A Deep Architectural Breakdown",
@@ -25,7 +40,7 @@
       "Thought Leadership"
     ],
     "readingTime": "5 min read",
-    "featured": true,
+    "featured": false,
     "externalUrl": "https://www.linkedin.com/pulse/im-using-aws-ai-dlcso-i-spent-some-time-exploring-githubs-deepak-t-8ppac/",
     "source": "linkedin"
   },
