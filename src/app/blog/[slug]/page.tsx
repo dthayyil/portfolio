@@ -15,9 +15,15 @@ import {
   PostMeta,
 } from "@/lib/blog";
 import { site } from "@/content/site";
+import { EvidenceGatedAgentsInteractive } from "@/components/articles/EvidenceGatedAgentsInteractive";
 
-// VisualArticle component for full HTML articles
+const INTERACTIVE_ARTICLES: Record<string, React.ComponentType> = {
+  "probabilistic-proposes-deterministic-decides": EvidenceGatedAgentsInteractive,
+};
+
+// VisualArticle component for full HTML or interactive React articles
 function VisualArticle({ post, related }: { post: Post; related: PostMeta[] }) {
+  const InteractiveComponent = INTERACTIVE_ARTICLES[post.slug];
   // Remove HTML comments, normalize landmarks, and convert markdown horizontal rules to <hr>
   const processedContent = post.content
     .replace(/<!--[\s\S]*?-->/g, "") // Remove HTML comments
@@ -107,11 +113,17 @@ function VisualArticle({ post, related }: { post: Post; related: PostMeta[] }) {
         )}
       </div>
 
-      {/* Render HTML content directly */}
-      <div
-        className="pb-16"
-        dangerouslySetInnerHTML={{ __html: processedContent }}
-      />
+      {/* Render interactive React component if registered, otherwise HTML content directly */}
+      {InteractiveComponent ? (
+        <div className="pb-16">
+          <InteractiveComponent />
+        </div>
+      ) : (
+        <div
+          className="pb-16"
+          dangerouslySetInnerHTML={{ __html: processedContent }}
+        />
+      )}
 
       {/* Bottom Navigation & Next Steps */}
       <div className="mx-auto max-w-7xl space-y-8 px-4 pb-24 sm:px-6 lg:px-8">
