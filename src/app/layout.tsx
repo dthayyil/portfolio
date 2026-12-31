@@ -75,10 +75,6 @@ const jsonLd = {
       image: `${site.url}/deepak-profile.webp`,
       email: site.email,
       sameAs: [site.socials.linkedin, site.socials.github],
-      worksFor: {
-        "@type": site.worksFor.type,
-        name: site.worksFor.name,
-      },
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bengaluru",
