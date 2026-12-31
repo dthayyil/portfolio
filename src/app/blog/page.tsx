@@ -5,21 +5,21 @@ import { getAllPosts, formatDate } from "@/lib/blog";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Articles by Deepak Thayyil",
+  title: "Articles",
   description:
     "Thought leadership by Deepak Thayyil on AI-DLC, GitHub Copilot, agentic engineering, platform engineering, Azure AI and developer experience.",
   alternates: { canonical: `${site.url}/blog/` },
   openGraph: {
     type: "website",
     url: `${site.url}/blog/`,
-    title: "Articles by Deepak T (Deepak Thayyil) — AI-Native Engineering",
+    title: "Articles by Deepak Thayyil — AI-Native Engineering",
     description:
       "Thought leadership on AI-DLC, GitHub Copilot, agentic workflows, platform engineering and developer experience.",
-    images: [{ url: `${site.url}/opengraph-image`, alt: "Articles by Deepak T (Deepak Thayyil)" }],
+    images: [{ url: `${site.url}/opengraph-image`, alt: "Articles by Deepak Thayyil" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Articles by Deepak T (Deepak Thayyil) — AI-Native Engineering",
+    title: "Articles by Deepak Thayyil — AI-Native Engineering",
     description:
       "Thought leadership on AI-DLC, GitHub Copilot, agentic workflows, platform engineering and developer experience.",
     images: [`${site.url}/opengraph-image`],

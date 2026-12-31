@@ -13,7 +13,7 @@ export const site = {
   email: "dthayyil@gmail.com",
   location: "Bengaluru, India",
   worksFor: {
-    name: "Independent / Consulting",
+    name: "Baxter International Inc.",
     type: "Organization",
   },
   socials: {

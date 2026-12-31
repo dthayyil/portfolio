@@ -22,11 +22,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Deepak T (Deepak Thayyil) — Senior Principal Software Engineer | Cloud Architect`,
-    template: `%s · Deepak T (Deepak Thayyil)`,
+    default: "Deepak Thayyil — Senior Principal Software Engineer & Cloud Architect",
+    template: "%s | Deepak Thayyil",
   },
   description:
-    "Deepak T (Deepak Thayyil) — Senior Principal Software Engineer & Cloud Architect in Bengaluru. AI-DLC, GitHub Copilot enablement, Platform Engineering, AWS, Azure, Kubernetes and agentic workflows.",
+    "Deepak Thayyil — Senior Principal Software Engineer & Cloud Architect in Bengaluru. AI-DLC, GitHub Copilot enablement, Platform Engineering, AWS, Azure, Kubernetes and agentic workflows.",
   keywords: [...site.keywords],
   authors: [{ name: site.fullName, url: site.url }],
   creator: site.fullName,
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${site.url}/`,
-    siteName: `Deepak T (Deepak Thayyil) — AI-Native Engineering`,
-    title: `Deepak T (Deepak Thayyil) — Senior Principal Software Engineer | Cloud Architect`,
+    siteName: "Deepak Thayyil — AI-Native Engineering",
+    title: "Deepak Thayyil — Senior Principal Software Engineer & Cloud Architect",
     description:
       "Building the future of AI-native engineering: Platform Engineering, AI-DLC, GitHub Copilot enablement, Cloud-Native Architecture and DevOps governance.",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@deepakthayyil",
     creator: "@deepakthayyil",
-    title: `Deepak T (Deepak Thayyil) — Senior Principal Software Engineer | Cloud Architect`,
+    title: "Deepak Thayyil — Senior Principal Software Engineer & Cloud Architect",
     description:
       "AI-Native Engineering Leader — Platform Engineering, AI-DLC, GitHub Copilot, Cloud-Native Architecture.",
   },
@@ -86,14 +86,14 @@ const jsonLd = {
       },
       knowsAbout: site.keywords,
       description:
-        "Deepak T (Deepak Thayyil) is a Senior Principal Software Engineer and Cloud Architect specialising in AI-DLC, Platform Engineering, GitHub Copilot Enablement and Cloud-Native Architecture.",
+        "Deepak Thayyil is a Senior Principal Software Engineer and Cloud Architect specialising in AI-DLC, Platform Engineering, GitHub Copilot Enablement and Cloud-Native Architecture.",
     },
     {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       url: `${site.url}/`,
-      name: `${site.name} (${site.fullName})`,
-      alternateName: [site.fullName, site.name],
+      name: site.fullName,
+      alternateName: [site.name],
       publisher: { "@id": `${site.url}/#person` },
       inLanguage: "en",
     },
