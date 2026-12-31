@@ -12,10 +12,6 @@ export const site = {
   url: "https://deepakthayyil.online",
   email: "dthayyil@gmail.com",
   location: "Bengaluru, India",
-  worksFor: {
-    name: "Independent / Consulting",
-    type: "Organization",
-  },
   socials: {
     linkedin: "https://www.linkedin.com/in/deepakthayyil/",
     github: "https://github.com/dthayyil",
